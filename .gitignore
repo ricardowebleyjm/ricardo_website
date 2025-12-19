@@ -27,6 +27,7 @@ share/virtualenvs/
 db.sqlite3
 /media
 /static
+staticfiles/
 secret_key.py
 .pdm-python
 
