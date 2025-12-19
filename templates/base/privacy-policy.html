@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy {% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light border-bottom">
+    <div class="container py-4">
+        <h1 class="display-4 fw-bold">Privacy <span class="text-success">Policy</span></h1>
+        <p class="lead text-muted">Last Updated: December 2025</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="mb-5">
+                    <h3 class="mb-3">1. Information We Collect</h3>
+                    <p>We collect information you provide directly to us, such as when you fill out our contact form. This may include:</p>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item border-0 ps-0"><i class="bi bi-check2-square text-success me-2"></i> Name and Email Address</li>
+                        <li class="list-group-item border-0 ps-0"><i class="bi bi-check2-square text-success me-2"></i> Project details and messages</li>
+                        <li class="list-group-item border-0 ps-0"><i class="bi bi-check2-square text-success me-2"></i> Browser data (via cookies)</li>
+                    </ul>
+                </div>
+
+                <div class="mb-5">
+                    <h3 class="mb-3">2. How We Use Your Information</h3>
+                    <p>Your data helps us provide a better experience. Specifically, we use it to:</p>
+                    <p>Respond to your inquiries, improve our website performance, and maintain the security of our Django-based application.</p>
+                </div>
+
+                <div class="mb-5">
+                    <h3 class="mb-3">3. Data Security</h3>
+                    <p>We implement industry-standard security measures, including Django's built-in protection against SQL injection and Cross-Site Request Forgery (CSRF), to protect your personal data.</p>
+                </div>
+
+                <div class="mb-5 p-4 bg-light border border-2 border-dark">
+                    <h4 class="mb-3">Contact Our Privacy Team</h4>
+                    <p class="mb-0">If you have questions about this policy, please email us at: <strong>hello@ricardowebley.com</strong></p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="p-4 border border-2 border-dark sticky-top" style="top: 100px;">
+                    <h5 class="mb-3">Quick Navigation</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link ps-0 text-dark border-bottom mb-2" href="{% url 'index' %}">Back to Home</a>
+                        <a class="nav-link ps-0 text-dark border-bottom mb-2" href="{% url 'terms-of-service' %}">Terms of Service</a>
+                        <a class="nav-link ps-0 text-dark" href="{% url 'cookies-policy' %}">Cookie Policy</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

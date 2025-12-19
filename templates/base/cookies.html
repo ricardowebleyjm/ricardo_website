@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Cookie Policy{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light border-bottom">
+    <div class="container py-4">
+        <h1 class="display-4 fw-bold">Cookie <span class="text-success">Policy</span></h1>
+        <p class="lead text-muted">How we use cookies to improve your experience.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="mb-5">
+                    <h3 class="mb-3">What Are Cookies?</h3>
+                    <p>Cookies are small text files stored on your device. They help us remember your preferences and understand how you use our site.</p>
+                </div>
+
+                <div class="mb-5">
+                    <h3 class="mb-3">Types of Cookies We Use</h3>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 border border-2">
+                                <h5><i class="bi bi-shield-check text-success"></i> Essential</h5>
+                                <p class="small mb-0">Required for technical features like CSRF protection and login sessions.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 border border-2">
+                                <h5><i class="bi bi-graph-up text-success"></i> Analytics</h5>
+                                <p class="small mb-0">Helps us see which pages are popular so we can improve our content.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <h3 class="mb-3">Managing Cookies</h3>
+                    <p>Most browsers allow you to refuse or delete cookies through their settings. Note that disabling "Essential" cookies may cause parts of this Django site to stop working.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="p-4 border border-2 border-dark sticky-top" style="top: 100px;">
+                    <h5 class="mb-3">Legal Center</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link ps-0 text-dark border-bottom mb-2" href="{% url 'privacy-policy' %}">Privacy Policy</a>
+                        <a class="nav-link ps-0 text-dark border-bottom mb-2" href="{% url 'terms-of-service' %}">Terms of Service</a>
+                        <a class="nav-link ps-0 text-dark fw-bold text-success" href="{% url 'cookies-policy' %}">Cookie Policy</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

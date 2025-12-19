@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Home - {% endblock %}
+
+{% block content %}
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h1 class="display-4 fw-bold mb-4">Build Something <span style="color: var(--accent-green)">Original</span></h1>
+                    <p class="lead mb-5 text-muted">A high-performance, minimalist approach to Django and web development. Focused on precision, speed, and clean code.</p>
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-primary">Get Started <i class="bi bi-arrow-right ms-2"></i></button>
+                        <button class="btn btn-outline-primary">View Documentation</button>
+                    </div>
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="p-5 bg-white border border-4 border-dark shadow-sm">
+                        <h3 class="mb-4">Quick Contact</h3>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" placeholder="Jane Doe">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" placeholder="name@domain.com">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Project Details</label>
+                                <textarea class="form-control" rows="3" placeholder="Tell us about your project..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Send Inquiry</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="features">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Built for Performance</h2>
+                <p class="text-muted">Streamlined features for modern web applications</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="bi bi-code-square feature-icon"></i>
+                        <h4 class="mb-3">Clean Design</h4>
+                        <p class="text-muted">Zero-bloat architecture. We stripped away the curves to give you a bold, technical identity.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="bi bi-lightning-charge feature-icon"></i>
+                        <h4 class="mb-3">Speed Optimized</h4>
+                        <p class="text-muted">Optimized asset loading and clean HTML structure ensures your site ranks higher and loads faster.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="bi bi-shield-check feature-icon"></i>
+                        <h4 class="mb-3">Enterprise Security</h4>
+                        <p class="text-muted">Built with Django's best practices in mind, ensuring your data stays protected and private.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}

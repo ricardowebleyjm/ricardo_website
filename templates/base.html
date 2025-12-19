@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} | Ricardo Webley</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #1b4332;     
+            --accent-green: #2d6a4f;       
+            --soft-bg: #fdfdfd;
+            --text-dark: #081c15;
+            --border-color: #dee2e6;
+        }
+
+        * {
+            border-radius: 0 !important;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-dark);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Enhancements */
+        .navbar {
+            background-color: white;
+            border-bottom: 2px solid var(--primary-green);
+            padding: 0.8rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-green) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            margin: 0 5px;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--soft-bg);
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.8rem 1.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border-width: 2px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-green);
+            border-color: var(--accent-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        /* Feature Boxes */
+        .feature-box {
+            padding: 3rem 2rem;
+            border: 2px solid var(--border-color);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            border-color: var(--primary-green);
+            background-color: #f8faf9;
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        /* Form Styling */
+        .form-control {
+            border: 2px solid var(--border-color);
+            padding: 0.8rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-green);
+            box-shadow: none;
+        }
+
+        footer {
+            background-color: var(--primary-green);
+            color: #d8f3dc;
+            padding: 4rem 0 2rem;
+        }
+
+        footer h5 { color: white; }
+        
+        .footer-link {
+            color: #b7e4c7;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer-link:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'index' %}">
+                <i class="bi bi-layers-half"></i> Ricardo Webley
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-1"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link me-lg-3" href="#contact">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary btn-sm px-4" href="#">Launch App</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}
+    {% endblock content %}
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-4"><i class="bi bi-layers-half me-2"></i>Ricardo Webley</h5>
+                    <p>Crafting high-end digital experiences with Python, Django, and modern CSS architecture.</p>
+                </div>
+                <div class="col-md-2 offset-md-2 mb-4">
+                    <h5 class="mb-4">Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{% url 'cookies-policy' %}" class="footer-link">Cookie Policy</a></li>
+                        <li class="mb-2"><a href="{% url 'terms-of-service' %}" class="footer-link">Terms of Services</a></li>
+                        <li class="mb-2"><a href="{% url 'privacy-policy' %}" class="footer-link">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-4">Connect</h5>
+                    <p><i class="bi bi-envelope me-2"></i> hello@ricardowebley.com</p>
+                    <p><i class="bi bi-telephone me-2"></i> (876) 123-4567</p>
+                    <div class="d-flex gap-3 fs-4 mt-3">
+                        <i class="bi bi-github pointer"></i>
+                        <i class="bi bi-twitter-x pointer"></i>
+                        <i class="bi bi-linkedin pointer"></i>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 mb-4" style="opacity: 0.1;">
+            <div class="text-center pb-3">
+                <small class="opacity-50">&copy; 2025 Ricardo Webley. Engineered with precision.</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

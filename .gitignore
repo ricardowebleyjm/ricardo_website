@@ -1,0 +1,45 @@
+# Python
+*.pyc
+__pycache__
+.env/
+venv/
+env/
+myvenv/
+pip-wheel-metadata/
+.Python
+build/
+develop-eggs/
+dist/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/virtualenvs/
+*.egg-info/
+.venv/
+
+
+# Django
+*.sqlite3
+db.sqlite3
+/media
+/static
+secret_key.py
+.pdm-python
+
+
+# IDE and other files
+.DS_Store
+.vscode/
+.idea/
+
+
+# Testing and coverage
+.coverage
+.tox/
+htmlcov/
+.pytest_cache/
+
