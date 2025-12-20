@@ -154,6 +154,10 @@
             color: white;
             padding-left: 5px;
         }
+        /* a{
+            color: var(--text-dark) !important;
+            text-decoration: none !important;
+        } */
         {% block extra_css %}{% endblock %}
     </style>
 </head>
@@ -170,6 +174,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'resume' %}">Resume</a></li>
                     <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                     <li class="nav-item"><a class="nav-link me-lg-3" href="#contact">Contact</a></li>

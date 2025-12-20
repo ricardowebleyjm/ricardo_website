@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{post.title}}{% endblock %}
+
+{% block content %}
+<article class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'post-list' %}" class="text-success">Posts</a></li>
+                        <li class="breadcrumb-item active">Development</li>
+                    </ol>
+                </nav>
+                
+                <h1 class="display-3 fw-bold mb-4">{{ post.title }}</h1>
+                
+                <div class="d-flex align-items-center gap-3 mb-5 p-3 border-start border-4 border-success bg-light">
+                    <i class="bi bi-person-circle fs-2"></i>
+                    <div>
+                        <p class="mb-0 fw-bold">Written by {{ post.written_by }}</p>
+                        <small class="text-muted">Published Dec 19, 2025 • 8 min read</small>
+                    </div>
+                </div>
+
+                <div class="blog-content fs-5 mb-5" style="line-height: 1.8;">
+                    {{ post.content|safe }}
+                </div>
+
+                <div class="pt-4 border-top">
+                    <p class="mb-2 fw-bold">Related Tags:</p>
+                    <div class="d-flex gap-2">
+                        {% for tag in post.tags.all %}
+                        <span class="badge border border-dark text-dark px-3 py-2"><a href="{{tag.name}}">#{{tag.name}}</a></span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</article>
+{% endblock %}

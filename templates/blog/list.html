@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Posts{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light border-bottom">
+    <div class="container">
+        <h1 class="display-4 fw-bold">The <span class="text-success">Journal</span></h1>
+        <p class="lead text-muted">Insights on web development, Django, and clean design.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="row g-4">
+                    <div class="col-md-12">
+                        {% for post in posts %}
+                        <div class="card border-2 border-dark h-100">
+                            <div class="row g-0">
+                                <div class="col-md-4 bg-secondary" style="min-height: 200px;">
+                                    <div class="h-100 d-flex align-items-center justify-content-center text-white">
+                                        <img src="{{post.thumbnail.url}}" alt="" srcset="" loading="lazy">
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex gap-2 mb-2">
+                                            <span class="badge bg-success text-white">{{ post.category.name }}</span>
+                                            <small class="text-muted"><i class="bi bi-calendar3"></i> Dec 19, 2025</small>
+                                        </div>
+                                        <h3 class="card-title fw-bold">{{ post.title }}</h3>
+                                        <p class="card-text text-muted">{{ post.content|safe|truncatewords:20 }}</p>
+                                        <a href="{{ post.get_absolute_url }}" class="btn btn-outline-primary btn-sm">Read Full Article</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="p-4 border border-2 border-dark mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-search me-2"></i>Search</h5>
+                    <div class="input-group">
+                        <input type="text" class="form-control border-2" placeholder="Search articles...">
+                        <button class="btn btn-primary"><i class="bi bi-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="p-4 border border-2 border-dark">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-folder2-open me-2"></i>Categories</h5>
+                    <ul class="list-unstyled mb-0">
+                        {% for cat in categories %}
+                        <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Development (12)</a></li>
+                        <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Design Trends (5)</a></li>
+                        <li class="mb-2"><a href="#" class="text-dark text-decoration-none">Deployment (8)</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

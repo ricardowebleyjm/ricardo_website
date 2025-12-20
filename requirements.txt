@@ -1,2 +1,8 @@
 django
 gunicorn
+django-ckeditor-5
+mysqlclient
+pillow 
+django-imagekit
+django-storages 
+boto3

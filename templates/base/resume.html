@@ -1,0 +1,391 @@
+{% extends "base.html" %}
+
+{% block title %}My Resume{% endblock %}
+
+{% block content %}
+<style>
+            :root {
+            --primary-green: #1b4332;     
+            --accent-green: #2d6a4f;       
+            --soft-bg: #fdfdfd;
+            --text-dark: #081c15;
+            --border-color: #dee2e6;
+        }
+
+        * {
+            border-radius: 0 !important;
+        }
+
+        .resume-section {
+            background-color: var(--soft-bg);
+            padding: 100px 0;
+        }
+
+        .section-header {
+            position: relative;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background-color: var(--primary-green);
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            padding-bottom: 3rem;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .timeline-item:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: -1.25rem;
+            top: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: white;
+            border: 2px solid var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            font-size: 1.2rem;
+        }
+
+        .timeline-date {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            background-color: white;
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content h4 {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            color: var(--accent-green);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timeline-description {
+            color: #6c757d;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.4rem 1rem;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+
+        .tag:hover {
+            border-color: var(--primary-green);
+            background-color: #f8faf9;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background-color: white;
+            border: 2px solid var(--border-color);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-5px);
+        }
+
+        .skill-category-icon {
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .skill-category h5 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .skill-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skill-list li {
+            padding: 0.5rem 0;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list li i {
+            color: var(--accent-green);
+            font-size: 0.7rem;
+        }
+
+        .education-box {
+            background-color: white;
+            border: 2px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .education-box:hover {
+            border-color: var(--primary-green);
+            background-color: #f8faf9;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .education-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+        }
+
+        .btn-download {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            border-width: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-download:hover {
+            background-color: var(--accent-green);
+            border-color: var(--accent-green);
+            color: white;
+            transform: translateY(-2px);
+        }
+</style>
+
+
+    <section class="resume-section" id="resume">
+        <div class="container">
+            
+            <div class="section-header text-center">
+                <span class="section-badge">Professional Background</span>
+                <h2 class="display-5 fw-bold mt-3">Experience & Education</h2>
+                <p class="text-muted mt-3">Building robust web solutions with modern technologies</p>
+            </div>
+
+            <div class="row">
+                
+                <div class="col-lg-8">
+                    <h3 class="fw-bold mb-4"><i class="bi bi-briefcase me-2"></i> Work Experience</h3>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Jan 2023 - Present</span>
+                            <h4>Senior Django Developer</h4>
+                            <div class="timeline-company">
+                                <i class="bi bi-building"></i> Tech Solutions Inc.
+                            </div>
+                            <p class="timeline-description">
+                                Led development of enterprise-level Django applications serving 100K+ users. Architected RESTful APIs, implemented CI/CD pipelines, and mentored junior developers on best practices.
+                            </p>
+                            <div class="timeline-tags">
+                                <span class="tag">Django</span>
+                                <span class="tag">PostgreSQL</span>
+                                <span class="tag">Docker</span>
+                                <span class="tag">Redis</span>
+                                <span class="tag">AWS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-laptop"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Jun 2021 - Dec 2022</span>
+                            <h4>Full Stack Developer</h4>
+                            <div class="timeline-company">
+                                <i class="bi bi-building"></i> Digital Innovations Ltd.
+                            </div>
+                            <p class="timeline-description">
+                                Developed and maintained multiple client projects using Django and modern JavaScript frameworks. Optimized database queries reducing response times by 40%.
+                            </p>
+                            <div class="timeline-tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">MySQL</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">Git</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-terminal"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Jan 2020 - May 2021</span>
+                            <h4>Junior Web Developer</h4>
+                            <div class="timeline-company">
+                                <i class="bi bi-building"></i> StartUp Ventures
+                            </div>
+                            <p class="timeline-description">
+                                Contributed to building MVPs for various startups. Gained hands-on experience with agile methodologies and modern development workflows.
+                            </p>
+                            <div class="timeline-tags">
+                                <span class="tag">HTML/CSS</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">Django</span>
+                                <span class="tag">jQuery</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="fw-bold mb-4 mt-5"><i class="bi bi-mortarboard me-2"></i> Education</h3>
+                    
+                    <div class="education-box">
+                        <div class="education-header">
+                            <div>
+                                <h5 class="fw-bold mb-1">Bachelor of Science in Computer Science</h5>
+                                <p class="text-muted mb-0">University of Technology, Jamaica</p>
+                            </div>
+                            <i class="bi bi-mortarboard-fill education-icon"></i>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 text-muted">
+                            <span><i class="bi bi-calendar3 me-2"></i>2016 - 2020</span>
+                            <span><i class="bi bi-trophy me-2"></i>First Class Honours</span>
+                        </div>
+                    </div>
+
+                    <div class="education-box">
+                        <div class="education-header">
+                            <div>
+                                <h5 class="fw-bold mb-1">AWS Certified Developer Associate</h5>
+                                <p class="text-muted mb-0">Amazon Web Services</p>
+                            </div>
+                            <i class="bi bi-award-fill education-icon"></i>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 text-muted">
+                            <span><i class="bi bi-calendar3 me-2"></i>2022</span>
+                            <span><i class="bi bi-patch-check me-2"></i>Valid until 2025</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+                    <h3 class="fw-bold mb-4"><i class="bi bi-tools me-2"></i> Technical Skills</h3>
+                    
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <i class="bi bi-code-square skill-category-icon"></i>
+                            <h5>Backend</h5>
+                            <ul class="skill-list">
+                                <li><i class="bi bi-circle-fill"></i> Python</li>
+                                <li><i class="bi bi-circle-fill"></i> Django</li>
+                                <li><i class="bi bi-circle-fill"></i> Django REST</li>
+                                <li><i class="bi bi-circle-fill"></i> Flask</li>
+                                <li><i class="bi bi-circle-fill"></i> FastAPI</li>
+                            </ul>
+                        </div>
+
+                        <div class="skill-category">
+                            <i class="bi bi-palette skill-category-icon"></i>
+                            <h5>Frontend</h5>
+                            <ul class="skill-list">
+                                <li><i class="bi bi-circle-fill"></i> HTML/CSS</li>
+                                <li><i class="bi bi-circle-fill"></i> JavaScript</li>
+                                <li><i class="bi bi-circle-fill"></i> Bootstrap</li>
+                                <li><i class="bi bi-circle-fill"></i> Tailwind CSS</li>
+                                <li><i class="bi bi-circle-fill"></i> Alpine.js</li>
+                            </ul>
+                        </div>
+
+                        <div class="skill-category">
+                            <i class="bi bi-database skill-category-icon"></i>
+                            <h5>Database</h5>
+                            <ul class="skill-list">
+                                <li><i class="bi bi-circle-fill"></i> PostgreSQL</li>
+                                <li><i class="bi bi-circle-fill"></i> MySQL</li>
+                                <li><i class="bi bi-circle-fill"></i> Redis</li>
+                                <li><i class="bi bi-circle-fill"></i> SQLite</li>
+                            </ul>
+                        </div>
+
+                        <div class="skill-category">
+                            <i class="bi bi-cloud skill-category-icon"></i>
+                            <h5>DevOps</h5>
+                            <ul class="skill-list">
+                                <li><i class="bi bi-circle-fill"></i> Docker</li>
+                                <li><i class="bi bi-circle-fill"></i> AWS</li>
+                                <li><i class="bi bi-circle-fill"></i> Git/GitHub</li>
+                                <li><i class="bi bi-circle-fill"></i> CI/CD</li>
+                                <li><i class="bi bi-circle-fill"></i> Linux</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <button class="btn btn-download">
+                            <i class="bi bi-download me-2"></i> Download Full Resume
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+{% endblock content %}
